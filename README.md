@@ -2,8 +2,10 @@
 
 Servicio REST en Python que estima un portafolio óptimo a partir de retornos diarios.
 
+**Servicio desplegado:** https://portfolio-optimizer-3fv4.onrender.com (docs en `/docs`). Corre en el plan gratis de Render: si estuvo inactivo, la primera llamada puede tardar unos 50 s en despertar.
+
 ```bash
-curl -X POST https://<SERVICE_URL>/optimize-portfolio \
+curl -X POST https://portfolio-optimizer-3fv4.onrender.com/optimize-portfolio \
   -H "Content-Type: multipart/form-data" \
   -F "file=@example_returns.csv" \
   -F "risk_level=0.12" \
