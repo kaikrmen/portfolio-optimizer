@@ -1,0 +1,47 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: pip install --require-hashes --requirement requirements-dev.txt
+      - run: ruff format --check .
+      - run: ruff check .
+      - run: pytest
+      - name: Known vulnerabilities
+        run: pip-audit --requirement requirements.txt --disable-pip --require-hashes
+
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build --tag optimizer:ci .
+      - name: The container optimizes the sample with 512 MB of memory
+        run: |
+          docker run --detach --name app --publish 8000:8000 --memory 512m --read-only --tmpfs /tmp optimizer:ci
+          curl --silent --retry 10 --retry-delay 1 --retry-all-errors --fail localhost:8000/health
+          curl --silent --fail localhost:8000/optimize-portfolio \
+            --form file=@example_returns.csv --form risk_level=0.12 --form max_weight=0.15 \
+            | grep '"ASSET_B":0.15'

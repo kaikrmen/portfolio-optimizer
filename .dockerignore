@@ -1,0 +1,5 @@
+*
+!app
+!example_returns.csv
+!requirements.txt
+**/__pycache__
