@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="{{language}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta name="theme-color" content="#f9b4b9">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/static/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/static/icon-180.png">
+  <link rel="preload" href="/static/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/page.css">
+  <script src="/static/page.js" type="module"></script>
+  <link rel="canonical" href="{{address}}">
+  <link rel="alternate" hreflang="en" href="{{origin}}/">
+  <link rel="alternate" hreflang="es" href="{{origin}}/?lang=es">
+  <link rel="alternate" hreflang="x-default" href="{{origin}}/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="portfolio-optimizer">
+  <meta property="og:locale" content="{{locale}}">
+  <meta property="og:url" content="{{address}}">
+  <meta property="og:title" content="{{heading}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:image" content="{{origin}}/static/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{share_alt}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/json" id="messages">{{messages}}</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "portfolio-optimizer",
+    "description": "Mean-variance portfolio optimizer with a volatility cap, as an HTTP API.",
+    "url": "{{origin}}/",
+    "inLanguage": ["en", "es"],
+    "codeRepository": "https://github.com/kaikrmen/portfolio-optimizer",
+    "programmingLanguage": "Python",
+    "license": "https://opensource.org/license/mit",
+    "author": {
+      "@type": "Person",
+      "name": "Carmen Cecilia León",
+      "url": "https://github.com/kaikrmen",
+      "sameAs": ["https://www.linkedin.com/in/krmenkashi"]
+    }
+  }
+  </script>
+</head>
+<body>
+<main>
+  <section class="stage" id="stage">
+    <div class="sky">
+      <nav class="languages" aria-label="{{language_label}}">
+        <a href="/?lang=en" hreflang="en" lang="en" {{current_en}}>English</a>
+        <a href="/?lang=es" hreflang="es" lang="es" {{current_es}}>Espa&ntilde;ol</a>
+      </nav>
+      <h1>{{heading}}</h1>
+      <p class="lead" id="lead">{{lead}}</p>
+    </div>
+
+    <div class="scene" id="scene">
+      <svg id="view" role="img" aria-label="{{scene_label}}">
+        <defs>
+          <pattern id="stripes" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect class="cream" width="26" height="26"/><rect class="red" width="13" height="26"/>
+          </pattern>
+        </defs>
+        <circle class="sun" id="sun" r="1"/>
+        <g id="far"></g>
+        <g id="near"></g>
+        <g id="world">
+          <g id="trees"></g>
+          <g id="bakery">
+            <path class="brown" d="M-352 -190H-326V-120H-352Z"/>
+            <path class="cream" d="M-392 -118H-212V30H-392Z"/>
+            <path class="red" d="M-410 -114L-388 -164H-216L-194 -114Z"/>
+            <path class="brown" d="M-268 -78H-228V30H-268Z"/>
+            <path class="lemon" d="M-374 -84H-290V-34H-374Z"/>
+            <path class="brown" d="M-380 -34H-284V-26H-380Z"/>
+            <path class="red" d="M-362 -34V-50H-340V-34ZM-330 -34V-62H-304V-34Z"/>
+            <path class="cream" d="M-362 -50q11 -10 22 0ZM-330 -62q13 -12 26 0Z"/>
+            <circle class="lemon" cx="-260" cy="-20" r="3"/>
+            <text class="sign-text" x="-302" y="-130">{{bakery}}</text>
+          </g>
+          <g id="party">
+            <path class="rope" d="M180 -226Q330 -176 480 -226"/>
+            <path class="brown" d="M176 -230H184V20H176ZM476 -230H484V20H476Z"/>
+            <path class="red" d="M204 -219l26 8l-18 24ZM300 -202l28 1l-14 26ZM398 -206l26 -8l-8 28Z"/>
+            <path class="lemon" d="M250 -208l28 4l-18 26ZM350 -201l28 -2l-12 27Z"/>
+            <g>
+              <path class="green" d="M214 0V-58Q214 -82 238 -82Q262 -82 262 -58V0Z"/>
+              <circle class="skin-b" cx="238" cy="-100" r="21"/>
+              <path class="brown" d="M217 -103q4 -22 22 -20q20 -1 20 20q-12 -11 -24 -10q-10 0 -18 10Z"/>
+              <path class="lemon" d="M224 -117L242 -154L254 -115Z"/>
+              <path class="line" d="M226 -98h.1M240 -98h.1M228 -90q6 6 12 0"/>
+            </g>
+            <g>
+              <path class="blue" d="M292 0V-92Q292 -118 320 -118Q348 -118 348 -92V0Z"/>
+              <circle class="skin-a" cx="320" cy="-138" r="24"/>
+              <path class="cream" d="M297 -132q6 24 24 24q20 0 24 -22q-10 8 -24 8t-24 -10Z"/>
+              <path class="green" d="M304 -157L322 -192L338 -156Z"/>
+              <path class="line" d="M308 -141h.1M324 -141h.1"/>
+            </g>
+            <g>
+              <path class="rose" d="M378 0V-44Q378 -64 400 -64Q422 -64 422 -44V0Z"/>
+              <circle class="skin-c" cx="400" cy="-80" r="19"/>
+              <circle class="brown" cx="382" cy="-92" r="9"/><circle class="brown" cx="418" cy="-92" r="9"/>
+              <path class="mint" d="M386 -94L402 -126L414 -93Z"/>
+              <path class="line" d="M390 -80h.1M403 -80h.1M391 -73q6 8 12 0"/>
+            </g>
+            <path class="cream" d="M200 -44H446V-36Q446 4 440 4H206Q200 4 200 -36Z"/>
+            <path class="red" d="M196 -50H450V-38H196Z"/>
+            <path class="cream" d="M222 -50v-5h34v5ZM302 -50v-5h34v5ZM384 -50v-5h34v5Z"/>
+          </g>
+          <path id="soil" class="soil"/>
+          <path id="lane" class="lane"/>
+          <g id="dates"></g>
+          <g id="signs"></g>
+        </g>
+        <g id="barrier" visibility="hidden">
+          <path class="cream" d="M-38 -86H-30V0H-38ZM30 -86H38V0H30Z"/>
+          <path fill="url(#stripes)" d="M-58 -74H58V-46H-58Z"/>
+          <path class="cream" d="M-66 -158H66V-92H-66Z"/>
+          <path class="frame" d="M-60 -152H60V-98H-60Z"/>
+          <text id="barrier-text" class="barrier-text" y="-114"></text>
+        </g>
+        <g id="truck">
+          <g class="puffs"><circle cx="-166" cy="-20" r="9"/><circle cx="-166" cy="-20" r="9"/><circle cx="-166" cy="-20" r="9"/></g>
+          <g id="body">
+            <g id="cake"></g>
+            <path class="cream" d="M-146 -58H34L24 -48H-136Z"/>
+            <path class="dark-red" d="M-160 -48H46V-18H-160Z"/>
+            <path class="red" d="M-160 -48H46V-26H-160Z"/>
+            <text class="truck-text" x="-4" y="-31">{{truck}}</text>
+            <path class="red" d="M44 -18V-108Q44 -136 74 -136H98Q116 -136 123 -120L136 -90H160Q182 -90 182 -66V-18Z"/>
+            <path class="dark-red" d="M44 -18V-34H182V-18Z"/>
+            <path class="cream" d="M44 -62H182V-56H44Z"/>
+            <path class="glass" d="M60 -90V-110Q60 -122 74 -122H96Q105 -122 109 -113L119 -90Z"/>
+            <circle class="skin-b" cx="90" cy="-101" r="11"/>
+            <path class="brown" d="M80 -98q-4 -14 8 -14l10 1q-10 4 -11 14q-2 7 -5 5Z"/>
+            <path class="white" d="M79 -109q-7 -9 4 -11q6 -6 13 -1q9 2 4 11Z"/>
+            <path class="line thin" d="M96 -101h.1M94 -95q4 1 5 -1"/>
+            <path class="seam" d="M60 -88V-24H118V-88M68 -80h12"/>
+            <circle class="lemon" cx="176" cy="-72" r="9"/>
+            <path class="cream" d="M166 -28H192V-18H166Z"/>
+            <path class="dark-red" d="M-134 -18A39 39 0 0 1 -56 -18ZM71 -18A39 39 0 0 1 149 -18Z"/>
+          </g>
+          <g id="rear"><circle class="brown" r="25"/><circle class="cream" r="13"/><path class="spokes" d="M-13 0H13M0 -13V13"/></g>
+          <g id="front"><circle class="brown" r="25"/><circle class="cream" r="13"/><path class="spokes" d="M-13 0H13M0 -13V13"/></g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="ground" id="ground">
+      <form id="controls" aria-label="{{controls_label}}">
+        <div class="control">
+          <label for="risk">{{risk_label}}</label>
+          <output for="risk" id="risk-value">16%</output>
+          <div class="track">
+            <svg viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path class="wave" id="wave"/></svg>
+            <span class="no-go" id="risk-no"></span>
+            <input id="risk" name="risk_level" type="range" min="6" max="24" step="1" value="16" autocomplete="off" aria-describedby="result">
+          </div>
+        </div>
+        <div class="control">
+          <label for="layer">{{layer_label}}</label>
+          <output for="layer" id="layer-value">30%</output>
+          <div class="track slab">
+            <svg viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path class="wedge" d="M0 20L400 4V40L0 24Z"/></svg>
+            <span class="no-go" id="layer-no"></span>
+            <input id="layer" name="max_weight" type="range" min="5" max="60" step="5" value="30" autocomplete="off" aria-describedby="result">
+          </div>
+        </div>
+      </form>
+      <div class="result">
+        <p id="result" class="verdict" role="status">{{loading}}</p>
+        <p id="why"></p>
+        <div class="buttons">
+          <button type="button" id="rescue" class="button strong" hidden></button>
+          <button type="button" id="drive" class="button" hidden></button>
+        </div>
+        <ul id="recipe" class="recipe" aria-label="{{recipe_label}}"></ul>
+        <noscript><p>{{no_script}}</p></noscript>
+      </div>
+      <p class="note">{{note}}</p>
+    </div>
+  </section>
+
+  <section class="map" aria-labelledby="map-heading">
+    <div class="words">
+      <h2 id="map-heading">{{map_heading}}</h2>
+      <p>{{map_read}}</p>
+      <p>{{map_mix}}</p>
+      <p>{{map_layers}}</p>
+    </div>
+    <div class="chart" id="chart"><svg id="map" role="img" aria-label="{{map_label}}"></svg></div>
+  </section>
+
+  <section class="method" aria-labelledby="method-heading">
+    <div class="words">
+      <h2 id="method-heading">{{method_heading}}</h2>
+      <p>{{method_solve}}</p>
+      <p>{{method_past}}</p>
+      <p>{{method_links}}</p>
+    </div>
+    <div class="order">
+      <p>{{order}}</p>
+      <pre tabindex="0" role="region" aria-label="{{order_label}}"><code>curl -O {{origin}}/example_returns.csv
+curl {{origin}}/optimize-portfolio \
+  -F file=@example_returns.csv \
+  -F risk_level=<b id="order-risk">0.16</b> \
+  -F max_weight=<b id="order-layer">0.30</b></code></pre>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <svg class="crumbs" viewBox="0 0 300 120" aria-hidden="true">
+    <path class="cream" d="M20 92H280Q262 116 220 116H80Q38 116 20 92Z"/>
+    <path class="lemon" d="M86 92L104 40H168V92Z"/><path class="red" d="M96 64L101 52H168V64Z"/>
+    <path class="rose" d="M104 40Q136 22 168 40V48Q158 60 150 48Q140 62 130 48Q118 58 104 48Z"/>
+    <circle class="red" cx="138" cy="24" r="9"/>
+    <circle class="lemon" cx="196" cy="86" r="5"/><circle class="lemon" cx="214" cy="88" r="3.5"/><circle class="lemon" cx="232" cy="87" r="4"/>
+  </svg>
+  <p class="made">{{made_by}}</p>
+  <ul>
+    <li><a href="https://github.com/kaikrmen/portfolio-optimizer">{{link_code}}</a></li>
+    <li><a href="https://github.com/kaikrmen">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/krmenkashi">LinkedIn</a></li>
+  </ul>
+  <p>{{footer}}</p>
+</footer>
+</body>
+</html>
